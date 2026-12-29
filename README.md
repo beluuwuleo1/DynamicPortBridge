@@ -7,9 +7,10 @@ A small Android companion that displays selected app notifications in a Dynamic 
 ## Features
 
 - Reads notifications only after you explicitly enable Android Notification Access.
-- Shows a compact pill for eligible app notifications.
-- Tapping the pill opens the originating notification when its PendingIntent is available.
-- Automatically dismisses the pill after a few seconds or when its notification is removed.
+- Shows a black, camera-centered capsule at the top edge of the display, using Android's display-cutout window mode where supported.
+- Animates from a compact camera-island state into an expanded notification state, then springs back to compact before dismissal.
+- Tapping the compact pill expands it; tapping the expanded pill opens the originating notification when its PendingIntent is available.
+- Uses a reserved center gap so notification text sits to either side of the front-camera area.
 - Filters ongoing notifications, group summaries, calls, navigation, transport/media, service notifications, and Transsion/System UI/phone packages to reduce duplicate events.
 - Notification text stays on-device; the app has no Internet permission.
 
@@ -26,7 +27,7 @@ Android requires these permissions to be granted manually. Notification access c
 
 ## Duplicate filtering
 
-The first version uses conservative heuristics: it skips ongoing notifications, group summaries, and call/navigation/transport/service categories, plus known Transsion, System UI, and phone packages. Android does not expose a universal flag saying "TECNO Dynamic Port already displayed this notification", so duplicate suppression cannot be perfect. Some TECNO-specific event types may still need device testing and additional package/category rules.
+The first version uses conservative heuristics: it skips ongoing notifications, group summaries, and call/navigation/transport/service categories, plus known Transsion, System UI, and phone packages. Android does not expose a universal flag saying "TECNO Dynamic Port already displayed this notification", so duplicate suppression cannot be perfect. The camera cutout's exact size and the overlay's top inset also vary by device and firmware; the camera-island alignment must be verified on the target TECNO phone.
 
 ## Build
 
