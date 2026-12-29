@@ -183,8 +183,9 @@ public class BridgeNotificationListener extends NotificationListenerService {
             capsule.animate().alpha(1f).scaleX(1f).scaleY(1f)
                     .setDuration(260).setInterpolator(new OvershootInterpolator(0.7f)).start();
 
-            scheduleCollapse(2600);
-            scheduleDismiss(7200);
+            MAIN.postDelayed(BridgeNotificationListener::expandPill, 220);
+            scheduleCollapse(3400);
+            scheduleDismiss(8200);
         } catch (Exception ignored) {
             removePill();
         }
@@ -257,8 +258,9 @@ public class BridgeNotificationListener extends NotificationListenerService {
             try { windowManager.updateViewLayout(target, lp); } catch (Exception ignored) {}
         });
         animator.start();
-        new SpringAnimation(target, DynamicAnimation.SCALE_X, 1f)
-                .setSpring(new SpringForce(1f).setDampingRatio(0.78f).setStiffness(520f)).start();
+        SpringAnimation scale = new SpringAnimation(target, DynamicAnimation.SCALE_X, 1f);
+        scale.setSpring(new SpringForce(1f).setDampingRatio(0.78f).setStiffness(520f));
+        scale.start();
     }
 
     private static void removePill() {
