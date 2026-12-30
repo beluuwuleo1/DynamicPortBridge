@@ -41,7 +41,7 @@ public class MainActivity extends Activity {
         int surface = color(com.google.android.material.R.attr.colorSurface);
         int onSurface = color(com.google.android.material.R.attr.colorOnSurface);
         int onSurfaceVariant = color(com.google.android.material.R.attr.colorOnSurfaceVariant);
-        int primary = color(com.google.android.material.R.attr.colorPrimary);
+        int primary = color(android.R.attr.colorAccent);
         int primaryContainer = color(com.google.android.material.R.attr.colorPrimaryContainer);
         int onPrimaryContainer = color(com.google.android.material.R.attr.colorOnPrimaryContainer);
         int secondaryContainer = color(com.google.android.material.R.attr.colorSecondaryContainer);
